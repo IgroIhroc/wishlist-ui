@@ -72,7 +72,7 @@ async function fetchWishlists() {
     }
     const res = await api.get(url)
     wishlists.value = res.data
-  } catch (e) {
+  } catch {
     error.value = 'Failed to load wishlists'
   }
 }

@@ -1,22 +1,12 @@
-FROM node:20-alpine
-  
-  WORKDIR /app
-  
-  COPY package*.json ./
-  
-  RUN npm install
-  
-  COPY . .
-  
-  EXPOSE 5173
-  
-  CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+FROM node:22.22.0-alpine
 
-#   docker build -f Dockerfile.dev -t vue-app-dev .
+WORKDIR /app
 
-#   docker run -d \                                
-#   --name vue-frontend-dev \
-#   -p 5173:5173 \
-#   -v $(pwd):/app \
-#   -v /app/node_modules \
-#   vue-app-dev
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--strictPort"]
